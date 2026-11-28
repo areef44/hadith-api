@@ -14,7 +14,7 @@ import com.domain.models.entities.AppUser;
 import com.domain.services.AppUserService;
 
 @RestController 
-@RequestMapping("/api/users")
+@RequestMapping("/api/v1/users")
 public class AppUserController {
     
     @Autowired 
