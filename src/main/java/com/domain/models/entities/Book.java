@@ -6,13 +6,18 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.FilterDef;
+import org.hibernate.annotations.ParamDef;
 import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.SQLRestriction;
 
 @Entity 
 @Table(name="tbl_books")
 @SQLDelete(sql = "UPDATE tbl_books SET is_deleted = true WHERE id=?")
-@SQLRestriction("is_deleted=false")
+//@SQLRestriction("is_deleted=false")
+@FilterDef(name="deletedBookFilter", parameters= @ParamDef(name="isDeleted", type= Boolean.class))
+@Filter(name="deletedBookFilter", condition="is_deleted = :isDeleted")
 public class Book {
     
     @Id

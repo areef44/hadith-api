@@ -3,6 +3,8 @@ package com.domain.services;
 import java.io.IOException;
 import java.util.List;
 
+import org.hibernate.Filter;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -11,12 +13,16 @@ import com.domain.models.entities.Book;
 import com.domain.models.repos.BookRepo;
 import com.domain.utils.CSVHelper;
 
+import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 
 @Service 
 @Transactional 
 public class BookService {
     
+    @Autowired 
+    private EntityManager entityManager;
+
     @Autowired 
     private BookRepo bookRepo;
 
@@ -27,6 +33,15 @@ public class BookService {
         } catch (IOException ex) {
             throw new RuntimeException("fail to store csv data: "+ ex.getMessage());
         }
+    }
+
+    public Iterable<Book> findAll(boolean isDeleted){
+        Session session = entityManager.unwrap(Session.class);
+        Filter filter = session.enableFilter("deletedBookFilter");
+        filter.setParameter("isDeleted", isDeleted);
+        Iterable<Book> book = bookRepo.findAll();
+        session.disableFilter("deletedBookFilter");
+        return book;
     }
 
     public List<Book> findAll(){
