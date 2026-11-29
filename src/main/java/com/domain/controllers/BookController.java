@@ -72,4 +72,9 @@ public class BookController {
     public void removeOne(@PathVariable("id") Long id){
         bookService.remove(id);
     }
+
+    @GetMapping("/by-deleted")
+    public Iterable<Book> findAll(@RequestParam(value="isDeleted", required = false, defaultValue = "false") boolean isDeleted){
+        return bookService.findAll(isDeleted);
+    }
 }
