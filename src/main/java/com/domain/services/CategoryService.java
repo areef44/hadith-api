@@ -20,6 +20,13 @@ public class CategoryService {
     private CategoryRepo categoryRepo;
 
     public Category save(Category category){
+        if(category.getId()!=null){
+            Category currentCategory = categoryRepo.findById(category.getId()).get();
+            currentCategory.setName(category.getName());
+            currentCategory.setDescription(category.getDescription());
+            currentCategory.setGroup(category.getGroup());             
+            category = currentCategory;
+        }
         return categoryRepo.save(category);
     }
 

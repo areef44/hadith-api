@@ -1,5 +1,7 @@
 package com.domain.models.entities;
 
+import java.io.Serializable;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Column;
@@ -16,7 +18,9 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @Table(name = "tbl_hadith_categories")
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-public class Category {
+public class Category extends BaseEntity<String> implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
